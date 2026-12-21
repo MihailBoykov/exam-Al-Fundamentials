@@ -115,3 +115,18 @@ footer { display: flex; justify-content: space-between; gap: 15px; color: var(--
   .metric-heading { flex-wrap: nowrap; }
   .metric-value { font-size: 32px; }
 }
+
+/* Design experiment: a warm campaign theme, later reverted to match the reference. */
+:root {
+  --background: #211a19;
+  --panel: #332724;
+  --field: #40312c;
+  --border: #6b5043;
+  --accent: #ffb877;
+  --prospect: #96705a;
+  --lead: #c69b78;
+  --customer: #ffe0be;
+}
+.metric-prospects { background: linear-gradient(110deg, #916f59, #695044); }
+.metric-leads { background: linear-gradient(110deg, #bc916e, #936e52); }
+.metric-customers { background: linear-gradient(110deg, #ffe2bf, #d7b38e); color: #35251d; }
