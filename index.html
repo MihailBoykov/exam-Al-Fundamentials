@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Plan the customers, leads and prospects needed to reach your revenue goal.">
+  <title>LeadPredictor — Campaign calculator</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <a class="brand" href="./index.html" aria-label="LeadPredictor home">
+        <span class="brand-icon" aria-hidden="true">↗</span><span>Lead<span class="brand-light">Predictor</span></span>
+      </a>
+      <span class="eyebrow" data-i18n="tagline">YOUR NEXT CAMPAIGN, IN NUMBERS</span>
+    </header>
+    <form id="calculator" class="dashboard" novalidate>
+      <aside class="panel sidebar">
+        <h1 data-i18n="settings">Campaign settings</h1>
+        <div class="field">
+          <label for="language" data-i18n="language">Language</label>
+          <select id="language" disabled><option value="en">English</option><option value="bg">Български</option></select>
+        </div>
+        <div class="field">
+          <label for="currency" data-i18n="currency">Currency</label>
+          <select id="currency" disabled><option value="USD">USD — US Dollar</option><option value="EUR">EUR — Euro</option><option value="GBP">GBP — British Pound</option></select>
+          <small data-i18n="currencyNote">Both amounts use this currency. No exchange conversion.</small>
+        </div>
+        <div class="field">
+          <label for="startDate" data-i18n="start">Campaign start</label>
+          <input id="startDate" type="date" value="2026-05-08" required>
+        </div>
+        <div class="field">
+          <label for="endDate" data-i18n="end">Campaign end</label>
+          <input id="endDate" type="date" value="2026-11-04" required>
+        </div>
+        <div class="field">
+          <label for="revenue"><span data-i18n="revenue">Total revenue</span> <span class="currency-code">USD</span></label>
+          <input id="revenue" type="number" min="0" max="1000000000" step="0.01" value="10000" required>
+        </div>
+        <div class="field">
+          <label for="orderValue"><span data-i18n="order">Average order value</span> <span class="currency-code">USD</span></label>
+          <input id="orderValue" type="number" min="0.01" max="1000000000" step="0.01" value="1000" required>
+        </div>
+        <button type="reset" class="reset" data-i18n="reset">Reset example</button>
+      </aside>
+      <main class="workspace">
+        <div class="section-heading">
+          <div><p class="eyebrow" data-i18n="overview">CAMPAIGN OVERVIEW</p><h2 data-i18n="plan">Your growth plan</h2></div>
+          <span id="periodBadge" class="badge">—</span>
+        </div>
+        <p id="error" class="error" role="alert" hidden></p>
+        <section class="panel results-panel" aria-labelledby="chartTitle">
+          <div class="chart-section">
+            <h3 id="chartTitle" data-i18n="chart">Cumulative monthly targets</h3>
+            <div class="legend">
+              <span><i class="dot prospects-dot"></i><span data-i18n="prospects">Prospects</span></span>
+              <span><i class="dot leads-dot"></i><span data-i18n="leads">Leads</span></span>
+              <span><i class="dot customers-dot"></i><span data-i18n="customers">Customers</span></span>
+            </div>
+            <div id="chartRows" class="chart-rows"></div>
+            <div id="chartAxis" class="chart-axis"></div>
+            <p id="chartDetail" class="chart-note" aria-live="polite">Equal progress per campaign month. Final row = total target.</p>
+          </div>
+          <div class="metrics" aria-live="polite" aria-atomic="true">
+            <article class="metric metric-prospects">
+              <div class="metric-heading"><h3 data-i18n="prospects">Prospects</h3><span id="prospectsShare">—</span></div>
+              <output id="prospectsResult" class="metric-value">—</output>
+              <div class="meter"><span id="prospectsBar"></span></div>
+            </article>
+            <article class="metric metric-leads">
+              <div class="metric-heading"><h3 data-i18n="leads">Leads</h3><span id="leadsShare">—</span></div>
+              <output id="leadsResult" class="metric-value">—</output>
+              <div class="meter"><span id="leadsBar"></span></div>
+            </article>
+            <article class="metric metric-customers">
+              <div class="metric-heading"><h3 data-i18n="customers">Customers</h3><span id="customersShare">—</span></div>
+              <output id="customersResult" class="metric-value">—</output>
+              <div class="meter"><span id="customersBar"></span></div>
+            </article>
+            <small class="metric-note" data-i18n="shareNote">Percentages show each group's share of all prospects.</small>
+          </div>
+        </section>
+        <section class="panel rates-panel" aria-labelledby="ratesTitle">
+          <h3 id="ratesTitle" data-i18n="rates">Conversion assumptions</h3>
+          <div class="range-field">
+            <label for="leadRate" data-i18n="leadRate">Lead response rate → customers</label>
+            <output id="leadRateValue" for="leadRate">40%</output>
+            <input id="leadRate" type="range" min="1" max="100" step="1" value="40">
+            <div class="range-scale"><span>1%</span><span>100%</span></div>
+          </div>
+          <div class="range-field">
+            <label for="prospectRate" data-i18n="prospectRate">Prospect response rate → leads</label>
+            <output id="prospectRateValue" for="prospectRate">20%</output>
+            <input id="prospectRate" type="range" min="1" max="100" step="1" value="20">
+            <div class="range-scale"><span>1%</span><span>100%</span></div>
+          </div>
+        </section>
+        <p class="footnote" data-i18n="roundingNote">Planning estimate, not a guarantee. People are rounded up at each calculation step.</p>
+      </main>
+    </form>
+    <footer><span>LeadPredictor</span><span data-i18n="footer">Programming Fundamentals with AI · Course project</span></footer>
+  </div>
+</body>
+</html>
