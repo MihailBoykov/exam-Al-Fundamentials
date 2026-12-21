@@ -31,6 +31,39 @@ const translations = {
     "ratesError": "Response rates must be between 1% and 100%.",
     "largeError": "These inputs produce numbers too large to calculate safely. Please reduce the revenue or increase the rates.",
     "pending": "The monthly chart will be added in the next project step."
+  },
+  "bg": {
+    "tagline": "СЛЕДВАЩАТА ТИ КАМПАНИЯ В ЧИСЛА",
+    "settings": "Настройки на кампанията",
+    "language": "Език",
+    "currency": "Валута",
+    "currencyNote": "И двете суми са в тази валута. Не се извършва превалутиране.",
+    "start": "Начало на кампанията",
+    "end": "Край на кампанията",
+    "revenue": "Целеви оборот",
+    "order": "Средна стойност на поръчката",
+    "reset": "Възстанови примера",
+    "overview": "ПРЕГЛЕД НА КАМПАНИЯТА",
+    "plan": "Твоят план за растеж",
+    "chart": "Натрупани цели по месеци",
+    "prospects": "Контакти",
+    "leads": "Потенц. клиенти",
+    "customers": "Клиенти",
+    "chartNote": "Равномерен напредък по месеци на кампанията. Последният ред е общата цел. Посочи или фокусирай ред за подробности.",
+    "shareNote": "Процентите показват дела на всяка група спрямо всички контакти.",
+    "rates": "Очаквана конверсия",
+    "leadRate": "Отговори от потенциални клиенти → клиенти",
+    "prospectRate": "Отговори от контакти → потенциални клиенти",
+    "roundingNote": "Планова оценка, а не гаранция. Броят хора се закръгля нагоре на всяка стъпка.",
+    "footer": "Programming Fundamentals with AI · Курсов проект",
+    "month": "Месец",
+    "months": "месеца кампания",
+    "datesError": "Избери крайна дата след началната. Периодът трябва да е до 60 месеца.",
+    "revenueError": "Въведи оборот от 0 до 1 000 000 000, с най-много 2 знака след десетичния разделител.",
+    "orderError": "Въведи средна поръчка от 0,01 до 1 000 000 000, с най-много 2 знака след десетичния разделител.",
+    "ratesError": "Процентите на отговорите трябва да са между 1% и 100%.",
+    "largeError": "Резултатът е прекалено голям за надеждно изчисление. Намали оборота или увеличи процентите.",
+    "pending": "Месечната графика ще бъде добавена в следващия етап на проекта."
   }
 };
 
@@ -181,11 +214,34 @@ function renderChart(result, months) {
     axis.appendChild(label);
   }
 }
-// Recalculate immediately when a number, date or percentage changes.
-form.addEventListener("input", update);
+function applyLanguage() {
+  currentLanguage = document.getElementById("language").value;
+  document.documentElement.lang = currentLanguage;
+  document.title = "LeadPredictor — " + t("plan");
+  for (const element of document.querySelectorAll("[data-i18n]")) {
+    element.textContent = t(element.dataset.i18n);
+  }
+}
+
+function applyCurrency() {
+  const currency = document.getElementById("currency").value;
+  for (const label of document.querySelectorAll(".currency-code")) {
+    label.textContent = currency;
+  }
+}
+form.addEventListener("input", () => {
+  applyLanguage();
+  applyCurrency();
+  update();
+});
 form.addEventListener("submit", event => event.preventDefault());
 form.addEventListener("reset", () => {
-  // The reset event fires before the browser restores the inputs.
-  setTimeout(update, 0);
+  setTimeout(() => {
+    applyLanguage();
+    applyCurrency();
+    update();
+  }, 0);
 });
+applyLanguage();
+applyCurrency();
 update();
