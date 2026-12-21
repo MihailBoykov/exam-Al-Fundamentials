@@ -137,7 +137,50 @@ function update() {
   document.getElementById("periodBadge").textContent = months + " " + t("months");
   renderChart(result, months);
 }
-function renderChart() { document.getElementById("chartRows").textContent = t("pending"); }
+// Each row is a cumulative goal, not that month's separate sales.
+function renderChart(result, months) {
+  const chart = document.getElementById("chartRows");
+  const axis = document.getElementById("chartAxis");
+  chart.replaceChildren();
+  axis.replaceChildren();
+  const detail = document.getElementById("chartDetail");
+  detail.textContent = t("chartNote");
+  const scale = Math.max(result.prospects, 1);
+  for (let month = 1; month <= months; month++) {
+    const progress = month / months;
+    const values = {
+      prospects: Math.ceil(result.prospects * progress),
+      leads: Math.ceil(result.leads * progress),
+      customers: Math.ceil(result.customers * progress)
+    };
+    const row = document.createElement("div");
+    row.className = "chart-row";
+    row.tabIndex = 0;
+    row.title = t("month") + " " + month + ": " + t("prospects") + " " + formatNumber(values.prospects) + ", " + t("leads") + " " + formatNumber(values.leads) + ", " + t("customers") + " " + formatNumber(values.customers);
+    row.setAttribute("aria-label", row.title);
+    row.addEventListener("mouseenter", () => { detail.textContent = row.title; });
+    row.addEventListener("focus", () => { detail.textContent = row.title; });
+    const label = document.createElement("span");
+    label.className = "month-label";
+    label.textContent = month;
+    const track = document.createElement("div");
+    track.className = "bar-track";
+    track.setAttribute("aria-hidden", "true");
+    for (const name of ["prospects", "leads", "customers"]) {
+      const bar = document.createElement("span");
+      bar.className = "chart-bar " + name;
+      bar.style.width = values[name] / scale * 100 + "%";
+      track.appendChild(bar);
+    }
+    row.append(label, track);
+    chart.appendChild(row);
+  }
+  for (let tick = 0; tick <= 4; tick++) {
+    const label = document.createElement("span");
+    label.textContent = formatNumber(result.prospects * tick / 4);
+    axis.appendChild(label);
+  }
+}
 // Recalculate immediately when a number, date or percentage changes.
 form.addEventListener("input", update);
 form.addEventListener("submit", event => event.preventDefault());
